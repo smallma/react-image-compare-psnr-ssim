@@ -1,70 +1,91 @@
-# Getting Started with Create React App
+# React Image Compare Tool
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is a React-based tool for comparing images using metrics like PSNR (Peak Signal-to-Noise Ratio) and SSIM (Structural Similarity Index). It provides a user-friendly interface to upload images, analyze their quality, and visualize the results using charts.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Drag-and-Drop Upload**: Easily upload two images for comparison.
+- **PSNR and SSIM Calculation**: Analyze the quality of images using PSNR and SSIM metrics.
+- **Interactive Charts**:
+  - Radar chart for quality comparison.
+  - Bar chart for image size comparison.
+- **Responsive Design**: Works seamlessly on different screen sizes.
 
-### `npm start`
+## Installation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd react-image-compare-psnr-ssim
+   ```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-### `npm test`
+3. Start the development server:
+   ```bash
+   npm start
+   ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+4. Open the app in your browser at [http://localhost:3000](http://localhost:3000).
 
-### `npm run build`
+## Usage
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Drag and drop two images into the upload area.
+2. Wait for the processing to complete.
+3. View the results, including:
+   - PSNR and SSIM metrics.
+   - Quality comparison in a radar chart.
+   - Image size comparison in a bar chart.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+├── App.js                # Main application component
+├── components/           # Reusable React components
+│   ├── BackToMain.jsx    # Button to navigate back to the main page
+│   ├── Conclusion.jsx    # Summary of results
+│   ├── DomainRadarChart.jsx # Radar chart for quality comparison
+│   ├── Droparea.jsx      # Drag-and-drop upload area
+│   ├── ImageSizeBarChart.jsx # Bar chart for size comparison
+│   ├── Loading.jsx       # Loading spinner
+│   ├── Results.jsx       # Results display page
+├── utils/                # Utility functions
+│   ├── ImageCaclulate.js # Image processing and metric calculation
+│   ├── tools.js          # Helper functions
+├── styles/               # Custom styles
+├── App.css               # Global styles
+```
 
-### `npm run eject`
+## Dependencies
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- **React**: Frontend framework.
+- **Recharts**: For rendering interactive charts.
+- **Tailwind CSS**: For styling.
+- **image-js**: For image processing.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Scripts
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- `npm start`: Start the development server.
+- `npm run build`: Build the app for production.
+- `npm test`: Run tests.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## License
 
-## Learn More
+This project is licensed under the MIT License. See the LICENSE file for details.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Contributing
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Contributions are welcome! Feel free to open issues or submit pull requests.
 
-### Code Splitting
+## Acknowledgments
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- **Recharts** for the charting library.
+- **image-js** for image processing utilities.
+- **React Transition Group** for page transition animations.
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## What's next
+https://ui.shadcn.com/
