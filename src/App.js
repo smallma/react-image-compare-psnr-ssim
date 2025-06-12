@@ -30,10 +30,10 @@ function MainApp() {
       setResults(processedData);
       console.log('Processed Data:', processedData);
 
-      navigate('/results', { state: { results: processedData, error: null } });
+      navigate('/tools/image-compare-psnr-ssim/results', { state: { results: processedData, error: null } });
     } catch (err) {
       setError(err.message);
-      navigate('/results', { state: { results: {}, error: err.message } });
+      navigate('/tools/image-compare-psnr-ssim/results', { state: { results: {}, error: err.message } });
     } finally {
       setIsProcessing(false);
     }
@@ -50,19 +50,19 @@ function MainApp() {
           unmountOnExit
           appear
         >
-          <div ref={nodeRef} className="page-container">
+          <div ref={nodeRef} className="page-container overflow-scroll w-full h-full">
             <Routes>
               <Route
-                path="/"
+                path="/tools/image-compare-psnr-ssim/"
                 element={
-                  <div>
+                  <div className="flex flex-col items-center justify-center h-full max-w-[1024px] m-auto">
                     <Droparea onFilesDrop={handleFilesDrop} />
                     <Loading isProcessing={isProcessing} />
                   </div>
                 }
               />
               <Route
-                path="/results"
+                path="/tools/image-compare-psnr-ssim/results"
                 element={<Results results={results} error={error} />}
               />
             </Routes>

@@ -9,7 +9,7 @@ function Droparea({ onFilesDrop }) {
   const {getRootProps, getInputProps, isDragActive} = useDropzone({onDrop})
 
   return (
-    <div {...getRootProps()} className="dropzone-container w-[calc(100vw-100px)] m-10 min-h-64 border-2 border-dashed border-gray-300 rounded-lg flex justify-center items-center m-4">
+    <div {...getRootProps()} className="dropzone-container w-full m-10 min-h-64 border-2 border-dashed border-gray-300 rounded-lg flex justify-center items-center m-4">
       <input {...getInputProps()} />
       {
         isDragActive ?

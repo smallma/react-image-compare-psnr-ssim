@@ -12,8 +12,11 @@ export const ImageCaclulate = async (files) => {
       files.map(async (file, index) => {
         const imgJsObj = await transferImageJsObj(file); // Await the image object
 
+        const filePath = URL.createObjectURL(file);
+
         return {
           file,
+          filePath,
           imgJsObj,
           fileName: file.name,
           size: file.size / 1024,
@@ -29,6 +32,8 @@ export const ImageCaclulate = async (files) => {
       img2: results[1].imgJsObj,
       fileName1: results[0].fileName,
       fileName2: results[1].fileName,
+      filePath1: results[0].filePath,
+      filePath2: results[1].filePath,
       size1: results[0].size,
       size2: results[1].size,
       psnr: calculateMethod1PSNR(results[0].imgJsObj, results[1].imgJsObj),

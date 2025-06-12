@@ -15,7 +15,7 @@ This project is a React-based tool for comparing images using metrics like PSNR 
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
+   git clone git@github.com:smallma/react-image-compare-psnr-ssim.git
    cd react-image-compare-psnr-ssim
    ```
 
@@ -29,7 +29,7 @@ This project is a React-based tool for comparing images using metrics like PSNR 
    npm start
    ```
 
-4. Open the app in your browser at [http://localhost:3000](http://localhost:3000).
+4. Open the app in your browser at [http://localhost:3000](http://localhost:3000/tools/image-compare-psnr-ssim/).
 
 ## Usage
 
@@ -39,6 +39,8 @@ This project is a React-based tool for comparing images using metrics like PSNR 
    - PSNR and SSIM metrics.
    - Quality comparison in a radar chart.
    - Image size comparison in a bar chart.
+   - Summary of results with a conclusion based on the metrics.
+   - Image comparison using a slider to view differences.
 
 ## Project Structure
 
@@ -50,6 +52,7 @@ src/
 │   ├── Conclusion.jsx    # Summary of results
 │   ├── DomainRadarChart.jsx # Radar chart for quality comparison
 │   ├── Droparea.jsx      # Drag-and-drop upload area
+│   ├── ImageCompare.jsx  # Image comparison component
 │   ├── ImageSizeBarChart.jsx # Bar chart for size comparison
 │   ├── Loading.jsx       # Loading spinner
 │   ├── Results.jsx       # Results display page
@@ -73,6 +76,22 @@ src/
 - `npm run build`: Build the app for production.
 - `npm test`: Run tests.
 
+## Algorithms
+- **Peak Signal-to-Noise Ratio, PSNR**
+When the PSNR is between 30–50 dB, differences between images become difficult to discern. Below 30 dB, differences are easily noticeable to the naked eye.
+  PSNR Evaluation:
+  If PSNR ≥ 50 dB, images are nearly identical.
+  If 30 ≤ PSNR < 50 dB, differences are hard to discern.
+  If PSNR < 30 dB, differences are noticeable.
+
+- **Structural Similarity Index, SSIM**
+If two images are identical, SSIM(x, x) = 1. The closer the SSIM value is to 1, the more similar the image is to the original.
+  SSIM Evaluation:
+  SSIM = 1 means identical images.
+  SSIM ≥ 0.9 indicates high similarity.
+  SSIM between 0.7 and 0.9 suggests moderate similarity.
+  SSIM < 0.7 indicates noticeable differences.
+
 ## License
 
 This project is licensed under the MIT License. See the LICENSE file for details.
@@ -88,4 +107,4 @@ Contributions are welcome! Feel free to open issues or submit pull requests.
 - **React Transition Group** for page transition animations.
 
 ## What's next
-https://ui.shadcn.com/
+UI: https://ui.shadcn.com/
